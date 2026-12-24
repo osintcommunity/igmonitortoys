@@ -71,8 +71,8 @@ def seed(store, out_dir, now=None, days=45):
                     continue
                 path = images / f"{kind.split()[0].lower()}_{when}.jpg"
                 if not deck:
-                    # Deal the account's own photos and the shared ones in turn, so neighbours rarely repeat
-                    deck = pool[1:] + rng.sample(SHARED, 3)
+                    # Deal the account's own photos and its share of SHARED in turn, so no two accounts post the same photo
+                    deck = pool[1:] + SHARED[index::len(ACCOUNTS)]
                     rng.shuffle(deck)
                 shutil.copyfile(photo(deck.pop()), path)
                 store.media(name, {"type": kind, "timestamp_ts": when, "caption": rng.choice(CAPTIONS), "file_path": str(path)})
